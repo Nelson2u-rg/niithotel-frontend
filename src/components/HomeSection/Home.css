@@ -49,7 +49,8 @@ right: 5%;
     opacity: 1;
     transition-duration: 1s;
      transform: scale(1.08 );
-} 
+}  
+
 
 .control-btn button {
     background-color: rgba(255, 255, 255, 0.3);
