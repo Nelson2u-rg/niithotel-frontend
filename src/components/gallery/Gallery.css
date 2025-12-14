@@ -1,26 +1,43 @@
 .gallery {
     margin-bottom: 50px;
+    max-width: 100%;
+    overflow-x: hidden;
   }
+  
+  .gallery .container {
+    max-width: 85%;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
   .gallery img {
     transition: 0.5s;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    display: block;
   }
+  
   .gallery .items {
     padding: 15px;
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 5px;
     text-align: center;
+    max-width: 100%;
   }
+  
   .gallery h3 {
     margin: 10px 0 10px 0;
     font-weight: 400;
   }
+  
   .gallery .img {
     position: relative;
     overflow: hidden;
-    width: 380px;
+    width: 100%;
+    max-width: 380px;
     height: 252px;
+    margin: 0 auto;
   }
   
   .gallery i {
@@ -38,8 +55,8 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 380px;
-    height: 252px;
+    width: 100%;
+    height: 100%;
     z-index: 2;
     background-color: rgba(0, 0, 0, 0.5);
     opacity: 0;
@@ -50,8 +67,8 @@
     position: absolute;
     top: 10px;
     left: 10px;
-    width: 360px;
-    height: 232px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
     z-index: 3;
     border: 1px solid #31b675;
     opacity: 0;
@@ -92,6 +109,14 @@
     position: absolute;
     top: 15%;
     left: 20%;
+    max-width: 60%;
+  }
+  
+  .popup-content img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
   }
   .popup button {
     background-color: #fff;
@@ -104,22 +129,31 @@
   }
   @media screen and (max-width: 768px) {
     .gallery .container {
-      max-width: 100%;
+      max-width: 90%;
+      padding: 0 15px;
     }
     .gallery .img {
       width: 100%;
+      max-width: 100%;
       height: 200px;
     }
   
     .gallery .img::after {
-      width: 300px;
-      height: 180px;
+      width: calc(100% - 20px);
+      height: calc(100% - 20px);
     }
     .popup-content {
       padding: 50px;
       position: absolute;
       top: 30%;
       left: 0%;
+      max-width: 90%;
+    }
+    
+    .popup-content img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
     }
     .popup button {
       background-color: #fff;

@@ -14,6 +14,10 @@ import Testimonial from './components/Testimonial/Testimonial.jsx'
 import Contact from './components/Contact/Contact.jsx'
 import Login from './components/Login/Login.jsx'
 import Register from './components/Login/Register.jsx'
+import Reservation from './components/Reservation/Reservation.jsx'
+import Housekeeping from './components/Housekeeping/Housekeeping.jsx'
+import RoomService from './components/RoomService/RoomService.jsx'
+import Spa from './components/Spa/Spa.jsx'
 
 
 createRoot(document.getElementById('root')).render(
@@ -30,9 +34,10 @@ createRoot(document.getElementById('root')).render(
         <Route path='/contact' element={ <Contact />}/>
         <Route path='/sign-in' element={ <Login />}/>
         <Route path='/register' element={ <Register />}/>
-        
-
-        
+        <Route path='/reservation' element={ <Reservation />}/>
+        <Route path='/housekeeping' element={ <Housekeeping />}/>
+        <Route path='/room-service' element={ <RoomService />}/>
+        <Route path='/spa' element={ <Spa />}/>
     </Routes>
     
     </BrowserRouter>

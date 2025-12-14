@@ -10,8 +10,8 @@ const Card = (props) => {
         <div className="items">
             <div className="img">
                 <img src={props.images} alt="" />
-                <i class="fa-solid fa-magnifying-glass-plus" onClick={toggleModal}></i>
-                {/* <i class="fa-solid fa-image" onClick={toggleModal}></i> */}
+                <i className="fa-solid fa-magnifying-glass-plus" onClick={toggleModal}></i>
+                {/* <i className="fa-solid fa-image" onClick={toggleModal}></i> */}
             </div>
             <div className="title">
                 <h3> {props.title} </h3>
@@ -22,7 +22,7 @@ const Card = (props) => {
                 <div className="popup-content">
                     <br />
                     <button onClick={toggleModal}>Close</button>
-                    <img src={props.images} alt="" />
+                    <img src={props.images} alt={props.title || "Gallery image"} style={{maxWidth: '100%', height: 'auto', objectFit: 'contain'}} />
                 </div>
             </div>
             )}

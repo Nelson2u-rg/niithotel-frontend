@@ -42,6 +42,61 @@ nav ul li a:hover {
     color: #31b675
 }
 
+/* Dropdown Menu Styles */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    cursor: pointer;
+}
+
+.dropdown-toggle i {
+    margin-left: 5px;
+    font-size: 10px;
+    transition: transform 0.3s;
+}
+
+.dropdown:hover .dropdown-toggle i {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #31b675;
+    min-width: 200px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    z-index: 1000;
+    padding: 10px 0;
+    margin-top: 5px;
+    border-radius: 5px;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li {
+    margin: 0;
+    display: block;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.dropdown-menu li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
 .nav-links-mobile {
 display: none;
 }
@@ -146,6 +201,20 @@ nav i {
     nav ul li {
         display: block;
     }
+    
+    .dropdown-menu {
+        position: static;
+        display: none;
+        background-color: rgba(0, 0, 0, 0.2);
+        box-shadow: none;
+        margin-top: 0;
+        padding: 0;
+    }
+    
+    nav ul.active .dropdown:hover .dropdown-menu,
+    nav ul.active .dropdown-menu {
+        display: block;
+    }
     nav ul.active {
         background-color: #31b675;
         left: 0;
@@ -179,8 +248,25 @@ header {
 
 }
 
+header .logo {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    height: 100%;
+}
+
+header .logo img {
+    display: block;
+    object-fit: contain;
+    max-height: 100px;
+    width: auto;
+}
+
 header .box {
     margin: 0 0 0 30px;
+    display: flex;
+    align-items: center;
 }
 
 header a {
@@ -207,21 +293,54 @@ header h4 {
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    header .logo {
+        min-height: auto;
+        margin-bottom: 20px;
     }
 
     header .contact {
+        flex-direction: column;
         justify-content: center;
-        align-items: center;
+        align-items: flex-start;
+        width: 100%;
+        gap: 15px;
+    }
+
+    header .box {
+        margin: 0;
+        min-height: auto;
+        width: 100%;
+        justify-content: flex-start;
     }
 
     header a {
         font-size: 13px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    header .text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    header .text a,
+    header .text Link {
+        display: block;
+        word-break: break-word;
+        max-width: 100%;
     }
 
     header i {
         font-size: 30px;
         margin-right: 5px;
         margin-top: 10px;
+        flex-shrink: 0;
     }
 }
 

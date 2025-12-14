@@ -1,7 +1,7 @@
 
 import Dcard from './Dcard'
 import React, { useState } from 'react';
-import Sdata from './Sdata'; // Assuming Sdata is an array of objects with id, image, title, desc, sidepara, paraImage_one, and paraImage_two properties
+import Sdata from './Sdata';
 import './Destinations.css'
 const Allitem = () => {
     const [items, setItems] = useState(Sdata);

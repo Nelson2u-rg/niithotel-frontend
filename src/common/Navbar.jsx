@@ -1,24 +1,44 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import "./Navbar.css"
-import { Link } from 'react-router-dom';
-
-
+import { Link, useNavigate } from 'react-router-dom';
+import { apiCall, API_ENDPOINTS } from '../config/api'
 
 export const Navbar = () => {
     const [click, setClick] = useState(false)
+    const [user, setUser] = useState(null)
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        // Check if user is logged in
+        const userData = localStorage.getItem('user')
+        if (userData) {
+            setUser(JSON.parse(userData))
+        }
+    }, [])
+
+    const handleLogout = async () => {
+        try {
+            await apiCall(API_ENDPOINTS.AUTH.LOGOUT, { method: 'POST' })
+        } catch (err) {
+            // Logout error handled silently
+        }
+        localStorage.removeItem('user')
+        setUser(null)
+        navigate('/')
+        window.location.reload()
+    }
 
     const handleClick = () => setClick(!click)
-    const closeMobileMenu = () => setClick(!false)
+    const closeMobileMenu = () => setClick(false)
 
   return ( 
     <>
     <nav className='navbar'>
          <div className='container flex_space'>
             <div className="menu-icon" onClick={handleClick }>
-                <i class= {click? "fa-solid fa-bars": "fa-solid fa-bars"} ></i>
-                {/* <i class="fa-solid fa-bars"></i> */}
+                <i className={click? "fa-solid fa-bars": "fa-solid fa-bars"} ></i>
             </div>
-            <ul className= {click? "nav-menu active": "nav-menu"}>
+            <ul className={click? "nav-menu active": "nav-menu"}>
                 
                 <li><Link to="/" onClick={closeMobileMenu}>Home</Link></li>
                 <li><Link to="/about" onClick={closeMobileMenu} >About</Link></li>
@@ -27,25 +47,50 @@ export const Navbar = () => {
                 <li><Link to="/blog" onClick={closeMobileMenu} >Blog</Link></li>
                 <li><Link to="/testimonial" onClick={closeMobileMenu} >Testimonial</Link></li>
                 <li><Link to="/contact" onClick={closeMobileMenu} >Contact Us</Link></li>
-                
+                {user && (
+                    <li className="dropdown">
+                        <Link to="#" onClick={(e) => { e.preventDefault(); }} className="dropdown-toggle">
+                            Booking <i className="fa-solid fa-chevron-down"></i>
+                        </Link>
+                        <ul className="dropdown-menu">
+                            <li><Link to="/reservation" onClick={closeMobileMenu}>Reservation</Link></li>
+                            <li><Link to="/housekeeping" onClick={closeMobileMenu}>Housekeeping</Link></li>
+                            <li><Link to="/room-service" onClick={closeMobileMenu}>Room Service</Link></li>
+                            <li><Link to="/spa" onClick={closeMobileMenu}>Spa</Link></li>
+                        </ul>
+                    </li>
+                )}
             </ul>
 
             <div className="login-area">
-                <li>
-                    <Link to= "/sign-in">
-                    <i class="fa-solid fa-arrow-right-to-bracket">Sign in</i>
-                    </Link>
-                </li>
-                <li>
-                    <Link to= "/register">
-                    <i class="fa-solid fa-arrow-right-to-bracket">Register</i>
-                    </Link>
-                </li> 
-                <li>
-                    <Link to= "/contact">
-                    <button className='primary-btn'>Request a Quote</button>
-                    </Link>
-                </li>
+                {user ? (
+                    <>
+                        <li>
+                            <span style={{color: 'white', fontWeight: 'bold', fontSize: '14px', marginRight: '10px'}}>{user.user_name}</span>
+                        </li>
+                        <li>
+                            <button className='primary-btn' onClick={handleLogout}>Logout</button>
+                        </li>
+                    </>
+                ) : (
+                    <>
+                        <li>
+                            <Link to= "/sign-in">
+                            <i className="fa-solid fa-arrow-right-to-bracket">Sign in</i>
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to= "/register">
+                            <i className="fa-solid fa-arrow-right-to-bracket">Register</i>
+                            </Link>
+                        </li> 
+                        <li>
+                            <Link to= "/contact">
+                            <button className='primary-btn'>Request a Quote</button>
+                            </Link>
+                        </li>
+                    </>
+                )}
             </div>
 
          </div>
@@ -55,7 +100,6 @@ export const Navbar = () => {
      <header>
         <div className="container flex_space">
             <div className="logo">
-                {/* <img src="src/Images/Melodyhotellogo.jpg" alt="" height={10px} width={10px} /> */}
                 <img src="src/Images/Melodyhotellogo.jpg" alt="Hotel Logo" height={100} width={170} />
 
             </div>
@@ -64,7 +108,7 @@ export const Navbar = () => {
 
                 <div className="box flex_space">
                     <div className="icons">
-                    <i class="fa-solid fa-phone-volume"></i>
+                    <i className="fa-solid fa-phone-volume"></i>
                     </div>
                     <div className="text">
                         <h4>Call Us</h4>
@@ -86,7 +130,7 @@ export const Navbar = () => {
 
                 <div className="box flex_space">
                     <div className="icons">
-                    <i class="fa-solid fa-clock"></i>
+                    <i className="fa-solid fa-clock"></i>
                     </div>
                     <div className="text">
                         <h4>Working Hours</h4>

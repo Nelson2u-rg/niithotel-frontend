@@ -1,9 +1,42 @@
+.desi {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.desi .container {
+    max-width: 85%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
 .desi .title {
     margin: 0;
     background-color: #31b675;
-  }
-  .desi h3 {
+}
+
+.desi h3 {
     margin: 0;
     padding: 15px 0 15px 0;
     color: white;
-  }
+}
+
+.desi .img {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+}
+
+.desi .img img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+@media screen and (max-width: 768px) {
+    .desi .container {
+        max-width: 90%;
+        padding: 0 15px;
+    }
+}

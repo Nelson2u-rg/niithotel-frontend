@@ -1,0 +1,77 @@
+.about-page-container {
+    width: 100%;
+}
+
+.about-page-container section {
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+.about-page-container section:first-child {
+    margin-top: 0;
+}
+
+.about-page-container section:last-child {
+    margin-bottom: 0;
+}
+
+.about-page-container .container {
+    max-width: 85%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.about-page-container img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* Make sections 50% 50% width */
+.about-page-container .aboutCard.flex_space {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.about-page-container .aboutCard .row {
+    flex: 1;
+    width: 50%;
+}
+
+.about-page-container .aboutCard .row.image {
+    flex: 1;
+    width: 50%;
+}
+
+.about-page-container .aboutCard .row.image img {
+    width: 100%;
+    height: auto;
+}
+
+@media screen and (max-width: 768px) {
+    .about-page-container .container {
+        max-width: 90%;
+        padding: 0 15px;
+    }
+    
+    .about-page-container section {
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+    
+    .about-page-container .aboutCard.flex_space {
+        flex-direction: column;
+    }
+    
+    .about-page-container .aboutCard .row {
+        width: 100%;
+    }
+    
+    .about-page-container .aboutCard .row.image {
+        width: 100%;
+    }
+}
+

@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Data from './Data.js';
 import '../HomeSection/Slide.css';
 
 const Slide = ({ slides }) => {
+  const navigate = useNavigate();
+  
   if (!Array.isArray(slides) || slides.length <= 0) return null;
 
   const [current, setCurrent] = useState(0);
-  const [searchInput, setSearchInput] = useState('');
-  const [filteredCities, setFilteredCities] = useState([]);
-  const [showDropdown, setShowDropdown] = useState(false);
-
-  const cityList = [
-    'Orlando', 'Miami', 'Los Angeles', 'Tokyo',
-    'New York', 'Houston', 'San Diego'
-  ];
+  const [formData, setFormData] = useState({
+    check_in: '',
+    check_out: '',
+    guests: 1
+  });
 
   const length = slides.length;
 
@@ -32,41 +32,42 @@ const Slide = ({ slides }) => {
     return () => clearInterval(interval);
   }, [current]);
 
-  const handleInputChange = (e) => {
-    const value = e.target.value;
-    setSearchInput(value);
-
-    if (value.trim() === '') {
-      setFilteredCities([]);
-      setShowDropdown(false);
-      return;
-    }
-
-    const matches = cityList.filter(city =>
-      city.toLowerCase().includes(value.toLowerCase())
-    );
-    setFilteredCities(matches);
-    setShowDropdown(true);
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: name === 'guests' ? parseInt(value) || 1 : value
+    }));
   };
 
-  const handleCitySelect = (city) => {
-    setSearchInput(city);
-    setFilteredCities([]);
-    setShowDropdown(false);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    if (!formData.check_in || !formData.check_out) {
+      alert('Please select check-in and check-out dates');
+      return;
+    }
+    
+    // Navigate to reservation page with form data as URL parameters
+    const params = new URLSearchParams({
+      check_in: formData.check_in,
+      check_out: formData.check_out,
+      guests: formData.guests.toString()
+    });
+    
+    navigate(`/reservation?${params.toString()}`);
   };
 
   return (
-    <>
-      <section className="slider">
-        <div className="control-btn">
-          <button className="prev" onClick={prevSlide}>
-            <i className="fa-solid fa-arrow-left"></i>
-          </button>
-          <button className="next" onClick={nextSlide}>
-            <i className="fa-solid fa-arrow-right"></i>
-          </button>
-        </div>
-      </section>
+    <section className="slider">
+      <div className="control-btn">
+        <button className="prev" onClick={prevSlide}>
+          <i className="fa-solid fa-arrow-left"></i>
+        </button>
+        <button className="next" onClick={nextSlide}>
+          <i className="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
 
       {slides.map((slide, index) => (
         <div key={index} className={index === current ? 'slide active' : 'slide'}>
@@ -76,44 +77,47 @@ const Slide = ({ slides }) => {
         </div>
       ))}
 
-      <section className="slide-form">
+      <div className="slide-form">
         <div className="container">
           <h2>Enjoy Your Holiday</h2>
           <span>Search and Book Hotel</span>
-          <form onSubmit={(e) => e.preventDefault()}>
-            <div className="autocomplete">
-              <input
-                type="text"
-                placeholder="Search city"
-                value={searchInput}
-                onChange={handleInputChange}
-                onFocus={() => searchInput && setShowDropdown(true)}
+          <form onSubmit={handleSubmit}>
+            <div className="flex_space">
+              <input 
+                type="date" 
+                name="check_in"
+                value={formData.check_in}
+                onChange={handleChange}
+                placeholder="Check In"
+                min={new Date().toISOString().split('T')[0]}
+                required
               />
-              {showDropdown && filteredCities.length > 0 && (
-                <ul className="dropdown">
-                  {filteredCities.map((city, index) => (
-                    <li key={index} onClick={() => handleCitySelect(city)}>
-                      {city}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className="flex_space">
-              <input type="date" placeholder="Check In" />
-              <input type="date" placeholder="Check Out" />
+              <input 
+                type="date" 
+                name="check_out"
+                value={formData.check_out}
+                onChange={handleChange}
+                placeholder="Check Out"
+                min={formData.check_in || new Date().toISOString().split('T')[0]}
+                required
+              />
             </div>
             <div className="flex_space">
-              <input type="number" placeholder="Adult(s)(+18)" />
-              <input type="number" placeholder="Children(0 - 17)" />
+              <input 
+                type="number" 
+                name="guests"
+                value={formData.guests}
+                onChange={handleChange}
+                placeholder="Number of Guests"
+                min="1"
+                required
+              />
             </div>
-            <input type="number" placeholder="Rooms" />
             <input type="submit" value="Search" className="submit" />
           </form>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

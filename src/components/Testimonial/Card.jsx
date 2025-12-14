@@ -4,7 +4,7 @@ const Card = (props) => {
   return (
     <>
         <div className="box">
-            <i class="fa-solid fa-quote-left"></i>
+            <i className="fa-solid fa-quote-left"></i>
             <div className="para">
                 
                 <p>{props.desc}</p>
